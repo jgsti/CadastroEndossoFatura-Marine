@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Main" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -133,30 +133,23 @@
       <Variable x:TypeArguments="scg:List(x:String)" Name="listaBoletos" />
       <Variable x:TypeArguments="x:String" Name="boletoEncontrado" />
       <Variable x:TypeArguments="x:String" Name="chaveKit" />
+      <Variable x:TypeArguments="x:String" Name="pastaRaizMarine" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="pastasSeguradoras" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="seguradorasSoFatura" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Assign sap:VirtualizedContainerService.HintSize="668,175" sap2010:WorkflowViewState.IdRef="Assign_1">
-      <Assign.To>
-        <OutArgument x:TypeArguments="x:String">
-          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">caminhoLog</CSharpReference>
-        </OutArgument>
-      </Assign.To>
-      <Assign.Value>
-        <InArgument x:TypeArguments="x:String">
-          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">Path.Combine(@"C:\Automacao_Cadastro_Marine\Logs", "log_" + DateTime.Now.ToString("yyyy-MM-dd") + ".txt")</CSharpValue>
-        </InArgument>
-      </Assign.Value>
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          <x:Boolean x:Key="IsPinned">False</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-    </Assign>
+    <Sequence DisplayName="CONFIGURAR PASTAS DO SERVIDOR" sap2010:WorkflowViewState.IdRef="Sequence_901"><Assign DisplayName="Assign - pastaRaizMarine (U:\MARINE no servidor)" sap2010:WorkflowViewState.IdRef="Assign_902"><Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_903">pastaRaizMarine</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_904">@&quot;\\SRVDC\arq01prod\MARINE&quot;</CSharpValue></InArgument></Assign.Value></Assign><Assign DisplayName="Assign - pastasSeguradoras (seguradora → pasta de faturas)" sap2010:WorkflowViewState.IdRef="Assign_905"><Assign.To><OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)"><CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_906">pastasSeguradoras</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)"><CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_907" xml:space="preserve">new Dictionary&lt;string, string&gt; {
+    { &quot;Chubb&quot;,   Path.Combine(pastaRaizMarine, &quot;FATURAS CHUBB&quot;) },
+    { &quot;Tokio&quot;,   Path.Combine(pastaRaizMarine, &quot;FATURAS TOKIO&quot;) },
+    { &quot;Sompo&quot;,   Path.Combine(pastaRaizMarine, &quot;FATURA SOMPO&quot;) },
+    { &quot;Fairfax&quot;, Path.Combine(pastaRaizMarine, &quot;FATURA FAIRFAX&quot;) },
+    { &quot;Allseg&quot;,  Path.Combine(pastaRaizMarine, &quot;FATURAS ALLSEG&quot;) },
+    { &quot;Kev&quot;,     Path.Combine(pastaRaizMarine, &quot;FATURAS KEV&quot;) }
+}</CSharpValue></InArgument></Assign.Value></Assign><Assign DisplayName="Assign - seguradorasSoFatura (só processam PDF FATURA_*)" sap2010:WorkflowViewState.IdRef="Assign_908"><Assign.To><OutArgument x:TypeArguments="scg:List(x:String)"><CSharpReference x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_909">seguradorasSoFatura</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="scg:List(x:String)"><CSharpValue x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_910">new List&lt;string&gt; { &quot;Tokio&quot;, &quot;Fairfax&quot;, &quot;Allseg&quot;, &quot;Kev&quot; }</CSharpValue></InArgument></Assign.Value></Assign><ui:LogMessage DisplayName="Log - Início do processamento Marine" sap2010:WorkflowViewState.IdRef="LogMessage_911" Level="Info"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_912">&quot;Início Cadastro Faturas Marine | Pasta raiz: &quot; + pastaRaizMarine</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage></Sequence>
     <Assign sap:VirtualizedContainerService.HintSize="668,175" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Boolean">
@@ -185,7 +178,7 @@
             </Assign.To>
             <Assign.Value>
               <InArgument x:TypeArguments="scg:List(x:String)">
-                <CSharpValue x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_125">new List&lt;string&gt; { "Chubb", "Tokio", "Sompo", "Fairfax", "Allseg", "Kev"};</CSharpValue>
+                <CSharpValue x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_125">pastasSeguradoras.Keys.ToList()</CSharpValue>
               </InArgument>
             </Assign.Value>
           </Assign>
@@ -209,7 +202,7 @@
                     </Assign.To>
                     <Assign.Value>
                       <InArgument x:TypeArguments="x:String">
-                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">$@"C:\Automacao_Cadastro_Marine\{seguradoraAtual}\Importacao"</CSharpValue>
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">Path.Combine(pastasSeguradoras[seguradoraAtual], &quot;Importacao&quot;)</CSharpValue>
                       </InArgument>
                     </Assign.Value>
                     <sap:WorkflowViewStateService.ViewState>
@@ -227,7 +220,7 @@
                     </Assign.To>
                     <Assign.Value>
                       <InArgument x:TypeArguments="x:String">
-                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">$@"C:\Automacao_Cadastro_Marine\{seguradoraAtual}\Processados"</CSharpValue>
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">Path.Combine(pastasSeguradoras[seguradoraAtual], &quot;Processados&quot;)</CSharpValue>
                       </InArgument>
                     </Assign.Value>
                     <sap:WorkflowViewStateService.ViewState>
@@ -245,7 +238,7 @@
                     </Assign.To>
                     <Assign.Value>
                       <InArgument x:TypeArguments="x:String">
-                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">$@"C:\Automacao_Cadastro_Marine\{seguradoraAtual}\Erros"</CSharpValue>
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">Path.Combine(pastasSeguradoras[seguradoraAtual], &quot;Erros&quot;)</CSharpValue>
                       </InArgument>
                     </Assign.Value>
                     <sap:WorkflowViewStateService.ViewState>
@@ -263,7 +256,7 @@
                     </Assign.To>
                     <Assign.Value>
                       <InArgument x:TypeArguments="x:String">
-                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">$@"C:\Automacao_Cadastro_Marine\{seguradoraAtual}\NaoIdentificados"</CSharpValue>
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">Path.Combine(pastasSeguradoras[seguradoraAtual], &quot;NaoIdentificados&quot;)</CSharpValue>
                       </InArgument>
                     </Assign.Value>
                     <sap:WorkflowViewStateService.ViewState>
@@ -273,7 +266,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </Assign>
-                  <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="596,57" sap2010:WorkflowViewState.IdRef="WriteLine_1">
+                  <Assign DisplayName="Assign - caminhoLog (log individual da seguradora)" sap2010:WorkflowViewState.IdRef="Assign_913"><Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_914">caminhoLog</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_915">Path.Combine(pastasSeguradoras[seguradoraAtual], &quot;Logs&quot;, &quot;log_&quot; + seguradoraAtual + &quot;_&quot; + DateTime.Now.ToString(&quot;yyyy-MM-dd&quot;) + &quot;.txt&quot;)</CSharpValue></InArgument></Assign.Value></Assign><Sequence DisplayName="GARANTIR PASTAS DA SEGURADORA" sap2010:WorkflowViewState.IdRef="Sequence_916"><ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder - Importacao" sap2010:WorkflowViewState.IdRef="CreateDirectory_917"><ui:CreateDirectory.Path><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_918">pastaImportacao</CSharpValue></InArgument></ui:CreateDirectory.Path></ui:CreateDirectory><ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder - Processados" sap2010:WorkflowViewState.IdRef="CreateDirectory_919"><ui:CreateDirectory.Path><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_920">pastaProcessados</CSharpValue></InArgument></ui:CreateDirectory.Path></ui:CreateDirectory><ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder - Erros" sap2010:WorkflowViewState.IdRef="CreateDirectory_921"><ui:CreateDirectory.Path><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_922">pastaErros</CSharpValue></InArgument></ui:CreateDirectory.Path></ui:CreateDirectory><ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder - NaoIdentificados" sap2010:WorkflowViewState.IdRef="CreateDirectory_923"><ui:CreateDirectory.Path><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_924">pastaNaoIdentificados</CSharpValue></InArgument></ui:CreateDirectory.Path></ui:CreateDirectory><ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder - Logs" sap2010:WorkflowViewState.IdRef="CreateDirectory_925"><ui:CreateDirectory.Path><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_926">Path.GetDirectoryName(caminhoLog)</CSharpValue></InArgument></ui:CreateDirectory.Path></ui:CreateDirectory></Sequence><WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="596,57" sap2010:WorkflowViewState.IdRef="WriteLine_1">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -287,7 +280,7 @@
                   <If sap:VirtualizedContainerService.HintSize="596,57" sap2010:WorkflowViewState.IdRef="If_4">
                     <If.Condition>
                       <InArgument x:TypeArguments="x:Boolean">
-                        <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_126">seguradoraAtual == "Tokio" || seguradoraAtual == "Fairfax" || seguradoraAtual == "Allseg" || seguradoraAtual == "Kev"</CSharpValue>
+                        <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_126">seguradorasSoFatura.Contains(seguradoraAtual)</CSharpValue>
                       </InArgument>
                     </If.Condition>
                     <sap:WorkflowViewStateService.ViewState>
@@ -390,12 +383,12 @@
                               <ActivityAction.Argument>
                                 <DelegateInArgument x:TypeArguments="x:String" Name="arquivo" />
                               </ActivityAction.Argument>
-                              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="558,6423" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                              <TryCatch DisplayName="Try Catch - Processar arquivo" sap2010:WorkflowViewState.IdRef="TryCatch_942"><TryCatch.Try><Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="558,6423" sap2010:WorkflowViewState.IdRef="Sequence_13">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                   </scg:Dictionary>
-                                </sap:WorkflowViewStateService.ViewState>
+                                </sap:WorkflowViewStateService.ViewState><Assign DisplayName="Assign - Reset sucessoExtracao" sap2010:WorkflowViewState.IdRef="Assign_927"><Assign.To><OutArgument x:TypeArguments="x:Boolean"><CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_928">sucessoExtracao</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_929">false</CSharpValue></InArgument></Assign.Value></Assign><Assign DisplayName="Assign - Reset sucessoCadastro" sap2010:WorkflowViewState.IdRef="Assign_930"><Assign.To><OutArgument x:TypeArguments="x:Boolean"><CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_931">sucessoCadastro</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_932">false</CSharpValue></InArgument></Assign.Value></Assign><Assign DisplayName="Assign - Reset erros" sap2010:WorkflowViewState.IdRef="Assign_933"><Assign.To><OutArgument x:TypeArguments="scg:List(x:String)"><CSharpReference x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_934">erros</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="scg:List(x:String)"><CSharpValue x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_935">new List&lt;string&gt;()</CSharpValue></InArgument></Assign.Value></Assign><Assign DisplayName="Assign - Reset dadosKit" sap2010:WorkflowViewState.IdRef="Assign_936"><Assign.To><OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)"><CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_937">dadosKit</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)"><CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_938">new Dictionary&lt;string, object&gt;()</CSharpValue></InArgument></Assign.Value></Assign><Assign DisplayName="Assign - Reset listaKit" sap2010:WorkflowViewState.IdRef="Assign_939"><Assign.To><OutArgument x:TypeArguments="scg:List(x:String)"><CSharpReference x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_940">listaKit</CSharpReference></OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="scg:List(x:String)"><CSharpValue x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_941">new List&lt;string&gt; { arquivo }</CSharpValue></InArgument></Assign.Value></Assign>
                                 <Assign sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="Assign_11">
                                   <Assign.To>
                                     <OutArgument x:TypeArguments="scg:List(x:String)">
@@ -1551,7 +1544,7 @@
                                                 </ui:AppendLine.FileName>
                                                 <ui:AppendLine.Text>
                                                   <InArgument x:TypeArguments="x:String">
-                                                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_58">$"[{DateTime.Now:HH:mm:ss}] ERRO | {string.Join("; ", erros ?? new List&lt;string&gt;())}"</CSharpValue>
+                                                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_58">$&quot;[{DateTime.Now:HH:mm:ss}] ERRO | Seguradora={seguradoraAtual} | Etapa=Extracao | Arquivo={Path.GetFileName(arquivo)} | Destino=NaoIdentificados | &quot; + (erros != null &amp;&amp; erros.Count &gt; 0 ? string.Join(&quot;; &quot;, erros) : &quot;Extração não executada ou sem detalhe (kit incompleto? boleto/planilha não encontrado)&quot;)</CSharpValue>
                                                   </InArgument>
                                                 </ui:AppendLine.Text>
                                               </ui:AppendLine>
@@ -1585,7 +1578,7 @@
                                     </Sequence>
                                   </If.Else>
                                 </If>
-                              </Sequence>
+                              </Sequence></TryCatch.Try><TryCatch.Catches><Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_943"><ActivityAction x:TypeArguments="s:Exception"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="exception" /></ActivityAction.Argument><Sequence DisplayName="TRATAR ERRO DO ARQUIVO" sap2010:WorkflowViewState.IdRef="Sequence_944"><ui:LogMessage DisplayName="Log - Erro inesperado no arquivo" sap2010:WorkflowViewState.IdRef="LogMessage_945" Level="Error"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_946">$&quot;[{DateTime.Now:HH:mm:ss}] ERRO INESPERADO | Seguradora={seguradoraAtual} | Arquivo={Path.GetFileName(arquivo)} | &quot; + exception.GetType().Name + &quot;: &quot; + exception.Message + &quot; | Destino=Erros&quot;</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage><ui:AppendLine File="{x:Null}" DisplayName="Append Line - Log da seguradora (erro inesperado)" sap2010:WorkflowViewState.IdRef="AppendLine_947" UseDefaultEncoding="False"><ui:AppendLine.FileName><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_948">caminhoLog</CSharpValue></InArgument></ui:AppendLine.FileName><ui:AppendLine.Text><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_949">$&quot;[{DateTime.Now:HH:mm:ss}] ERRO INESPERADO | Seguradora={seguradoraAtual} | Arquivo={Path.GetFileName(arquivo)} | &quot; + exception.GetType().Name + &quot;: &quot; + exception.Message + &quot; | Destino=Erros&quot;</CSharpValue></InArgument></ui:AppendLine.Text></ui:AppendLine><If DisplayName="If - Arquivo ainda está na Importacao" sap2010:WorkflowViewState.IdRef="If_950"><If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_951">File.Exists(arquivo)</CSharpValue></InArgument></If.Condition><If.Then><ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" DisplayName="Move File - Arquivo para Erros" sap2010:WorkflowViewState.IdRef="MoveFile_952" Overwrite="True"><ui:MoveFile.Destination><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_953">Path.Combine(pastaErros, Path.GetFileName(arquivo))</CSharpValue></InArgument></ui:MoveFile.Destination><ui:MoveFile.Path><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_954">arquivo</CSharpValue></InArgument></ui:MoveFile.Path></ui:MoveFile></If.Then></If></Sequence></ActivityAction></Catch></TryCatch.Catches></TryCatch>
                             </ActivityAction>
                           </ui:ForEach.Body>
                           <ui:ForEach.Values>
@@ -1617,7 +1610,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:ForEach>
-          <Assign sap:VirtualizedContainerService.HintSize="632,166" sap2010:WorkflowViewState.IdRef="Assign_10">
+          <Delay DisplayName="Delay - Aguarda 5s antes de verificar novos arquivos" Duration="00:00:05" sap2010:WorkflowViewState.IdRef="Delay_955" /><Assign sap:VirtualizedContainerService.HintSize="632,166" sap2010:WorkflowViewState.IdRef="Assign_10">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Boolean">
                 <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_17">continuar</CSharpReference>
@@ -1625,12 +1618,12 @@
             </Assign.To>
             <Assign.Value>
               <InArgument x:TypeArguments="x:Boolean">
-                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_127" xml:space="preserve">Directory.GetFiles(@"C:\Automacao_Cadastro_Marine\Chubb\Importacao", "*.pdf").Length &gt; 0
-|| Directory.GetFiles(@"C:\Automacao_Cadastro_Marine\Tokio\Importacao", "*.pdf").Length &gt; 0
-|| Directory.GetFiles(@"C:\Automacao_Cadastro_Marine\Sompo\Importacao", "*.pdf").Length &gt; 0
-|| Directory.GetFiles(@"C:\Automacao_Cadastro_Marine\Fairfax\Importacao", "*.pdf").Length &gt; 0
-|| Directory.GetFiles(@"C:\Automacao_Cadastro_Marine\Allseg\Importacao", "*.pdf").Length &gt; 0
-|| Directory.GetFiles(@"C:\Automacao_Cadastro_Marine\Kev\Importacao", "*.pdf").Length &gt; 0</CSharpValue>
+                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_138" xml:space="preserve">pastasSeguradoras.Any(kv =&gt;
+    Directory.Exists(Path.Combine(kv.Value, &quot;Importacao&quot;))
+    &amp;&amp; Directory.GetFiles(Path.Combine(kv.Value, &quot;Importacao&quot;), &quot;*.pdf&quot;).Any(f =&gt;
+        seguradorasSoFatura.Contains(kv.Key)
+            ? Path.GetFileName(f).ToUpper().StartsWith(&quot;FATURA_&quot;)
+            : !Path.GetFileName(f).ToUpper().StartsWith(&quot;BOLETO_&quot;)))</CSharpValue>
               </InArgument>
             </Assign.Value>
           </Assign>
@@ -1640,6 +1633,6 @@
         <CSharpValue x:TypeArguments="x:Boolean" DisplayName="C sharp value" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">continuar</CSharpValue>
       </ui:InterruptibleWhile.Condition>
     </ui:InterruptibleWhile>
-    <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="668,114" sap2010:WorkflowViewState.IdRef="Delay_1" />
+    <ui:LogMessage DisplayName="Log - Fim do processamento Marine" sap2010:WorkflowViewState.IdRef="LogMessage_956" Level="Info"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_957">&quot;FIM | Nenhuma fatura pendente nas pastas de Importacao do servidor&quot;</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
   </Sequence>
 </Activity>
